@@ -4,19 +4,34 @@
 
 <t:pageTemplate pageTitle="Users">
     <h1>Users</h1>
-    <u:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
-        <a class="btn btn-primary btn-lg" href="${pageContext.request.contextPath}/AddUser">Add User</a>
-    </u:if>
-    <div class="container text-center mt-3">
-        <u:forEach var="user" items="${users}">
-            <div class="row my-2">
-                <div class="col">
-                        ${user.username}
+    <form method="POST" action="${pageContext.request.contextPath}/Users">
+        <u:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
+            <a class="btn btn-primary btn-lg" href="${pageContext.request.contextPath}/AddUser">Add User</a>
+            <button class="btn btn-secondary" type="submit">Invoice</button>
+        </u:if>
+        <div class="container text-center mt-3">
+            <u:forEach var="user" items="${users}">
+                <div class="row my-2">
+                    <u:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
+                        <div class="col">
+                            <input type="checkbox" name="user_ids" value="${user.id}" />
+                        </div>
+                    </u:if>
+                    <div class="col">
+                            ${user.username}
+                    </div>
+                    <div class="col">
+                            ${user.email}
+                    </div>
                 </div>
-                <div class="col">
-                        ${user.email}
-                </div>
-            </div>
+            </u:forEach>
+        </div>
+    </form>
+    <u:if test="${not empty invoices}">
+        <h2>Invoices</h2>
+        <u:forEach var="username" items="${invoices}" varStatus="status">
+            ${status.index + 1}. ${username}
+            <br/>
         </u:forEach>
-    </div>
+    </u:if>
 </t:pageTemplate>
