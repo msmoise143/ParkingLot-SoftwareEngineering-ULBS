@@ -4,9 +4,12 @@
 
 <t:pageTemplate pageTitle="Users">
     <h1>Users</h1>
-    <div class="container text-center">
+    <u:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
+        <a class="btn btn-primary btn-lg" href="${pageContext.request.contextPath}/AddUser">Add User</a>
+    </u:if>
+    <div class="container text-center mt-3">
         <u:forEach var="user" items="${users}">
-            <div class="row">
+            <div class="row my-2">
                 <div class="col">
                         ${user.username}
                 </div>
