@@ -1,4 +1,4 @@
-package servlets;
+package com.parking.parkinglot.servlets;
 
 import com.parking.parkinglot.common.CarPhotoDto;
 import com.parking.parkinglot.ejb.CarsBean;
@@ -26,7 +26,7 @@ public class CarPhotos extends HttpServlet {
             response.setContentLength(photo.getFileContent().length);
             response.getOutputStream().write(photo.getFileContent());
         } else {
-            response.sendError(HttpServletResponse.SC_NOT_FOUND); // Error 404
+            response.sendError(HttpServletResponse.SC_NOT_FOUND);
         }
     }
 }

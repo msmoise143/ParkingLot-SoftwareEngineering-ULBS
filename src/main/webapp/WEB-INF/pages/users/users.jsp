@@ -5,14 +5,14 @@
 <t:pageTemplate pageTitle="Users">
     <h1>Users</h1>
     <form method="POST" action="${pageContext.request.contextPath}/Users">
-        <u:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
+        <u:if test="${pageContext.request.isUserInRole('INVOICING')}">
             <a class="btn btn-primary btn-lg" href="${pageContext.request.contextPath}/AddUser">Add User</a>
             <button class="btn btn-secondary" type="submit">Invoice</button>
         </u:if>
         <div class="container text-center mt-3">
             <u:forEach var="user" items="${users}">
                 <div class="row my-2">
-                    <u:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
+                    <u:if test="${pageContext.request.isUserInRole('INVOICING')}">
                         <div class="col">
                             <input type="checkbox" name="user_ids" value="${user.id}" />
                         </div>
@@ -23,6 +23,12 @@
                     <div class="col">
                             ${user.email}
                     </div>
+                    <u:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
+                        <div class="col">
+                            <a class="btn btn-secondary"
+                               href="${pageContext.request.contextPath}/EditUser?id=${user.id}">Edit User</a>
+                        </div>
+                    </u:if>
                 </div>
             </u:forEach>
         </div>

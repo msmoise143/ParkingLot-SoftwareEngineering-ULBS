@@ -1,5 +1,6 @@
-package servlets;
+package com.parking.parkinglot.servlets.cars;
 
+import com.parking.parkinglot.common.CarDto;
 import com.parking.parkinglot.common.UserDto;
 import com.parking.parkinglot.ejb.CarsBean;
 import com.parking.parkinglot.ejb.UsersBean;
@@ -11,9 +12,9 @@ import jakarta.servlet.annotation.*;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet(name = "AddCar", value = "/AddCar")
+@WebServlet(name = "EditCar", value = "/EditCar")
 @ServletSecurity(value = @HttpConstraint(rolesAllowed = {"WRITE_CARS"}))
-public class AddCar extends HttpServlet {
+public class EditCar extends HttpServlet {
 
     @Inject
     UsersBean usersBean;
@@ -26,7 +27,12 @@ public class AddCar extends HttpServlet {
             ServletException, IOException {
         List<UserDto> users = usersBean.findAllUsers();
         request.setAttribute("users", users);
-        request.getRequestDispatcher("/WEB-INF/pages/addCar.jsp").forward(request, response);
+
+        Long carId = Long.parseLong(request.getParameter("id"));
+        CarDto car = carsBean.findById(carId);
+        request.setAttribute("car", car);
+
+        request.getRequestDispatcher("/WEB-INF/pages/cars/editCar.jsp").forward(request, response);
     }
 
     @Override
@@ -35,8 +41,9 @@ public class AddCar extends HttpServlet {
         String licensePlate = request.getParameter("license_plate");
         String parkingSpot = request.getParameter("parking_spot");
         Long userId = Long.parseLong(request.getParameter("owner_id"));
+        Long carId = Long.parseLong(request.getParameter("car_id"));
 
-        carsBean.createCar(licensePlate, parkingSpot, userId);
+        carsBean.updateCar(carId, licensePlate, parkingSpot, userId);
 
         response.sendRedirect(request.getContextPath() + "/Cars");
     }

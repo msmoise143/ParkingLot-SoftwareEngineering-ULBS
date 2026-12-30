@@ -1,6 +1,8 @@
 package com.parking.parkinglot.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "car_photo")
@@ -10,7 +12,6 @@ public class CarPhoto {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(name = "car")
     private Car car;
 
     @Lob
@@ -30,6 +31,8 @@ public class CarPhoto {
         this.car = car;
     }
 
+    @NotNull
+    @Column(nullable = false)
     public byte[] getFileContent() {
         return fileContent;
     }
@@ -38,6 +41,8 @@ public class CarPhoto {
         this.fileContent = fileContent;
     }
 
+    @NotBlank
+    @Column(nullable = false)
     public String getFileType() {
         return fileType;
     }
@@ -46,6 +51,8 @@ public class CarPhoto {
         this.fileType = fileType;
     }
 
+    @NotBlank
+    @Column(nullable = false)
     public String getFilename() {
         return filename;
     }
